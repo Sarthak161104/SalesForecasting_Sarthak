@@ -1,12 +1,12 @@
 # End-to-End Sales Forecasting & Demand Intelligence System
 
-Internship Project — Week 3 & 4 · Superstore Sales Dataset (Kaggle) · **Parth Garg**
+Internship Project — Week 3 & 4 · Superstore Sales Dataset (Kaggle) · **Sarthak**
 
 > ### 🔗 Live Links
 > | | |
 > |---|---|
-> | 🚀 **Live Dashboard** (Streamlit Cloud) | https://salesforecastingparth-o22snmf93nrbttqusmmzug.streamlit.app/ |
-> | 📓 **Notebook on Google Colab** | https://colab.research.google.com/drive/1LaKcoyi_djqY7V_CGPMaqcotW28UFlHY?usp=sharing |
+> | 🚀 **Live Dashboard** (Streamlit Cloud) |  |
+> | 📓 **Notebook on Google Colab** |  |
 
 An intelligent sales-forecasting system that predicts future product demand (SARIMA vs Prophet
 vs XGBoost, compared on a blind hold-out), detects unusual sales weeks (Isolation Forest +
@@ -27,7 +27,7 @@ an interactive Streamlit dashboard.
 ## Folder structure
 
 ```
-SalesForecasting_Parth/
+SalesForecasting_Sarthak/
 ├── analysis.ipynb        # All 8 tasks, executed end-to-end with outputs & narrative
 ├── app.py                # Streamlit dashboard (4 pages) — reads artifacts/, trains nothing
 ├── train.csv             # Superstore dataset (Kaggle: rohitsahoo/sales-forecasting)
