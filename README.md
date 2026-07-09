@@ -5,8 +5,8 @@ Internship Project — Week 3 & 4 · Superstore Sales Dataset (Kaggle) · **Sart
 > ### 🔗 Live Links
 > | | |
 > |---|---|
-> | 🚀 **Live Dashboard** (Streamlit Cloud) |  |
-> | 📓 **Notebook on Google Colab** |  |
+> | 🚀 **Live Dashboard** (Streamlit Cloud) | https://salesforecastingsarthak-5f8j7kql2dodxrtujuaqpn.streamlit.app/ |
+> | 📓 **Notebook on Google Colab** | https://colab.research.google.com/drive/1Eaa4jJE-g41VWwF8IVxlg5cTri6TIFDx?usp=sharing |
 
 An intelligent sales-forecasting system that predicts future product demand (SARIMA vs Prophet
 vs XGBoost, compared on a blind hold-out), detects unusual sales weeks (Isolation Forest +
