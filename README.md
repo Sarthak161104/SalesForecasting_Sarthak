@@ -1,0 +1,109 @@
+# End-to-End Sales Forecasting & Demand Intelligence System
+
+Internship Project — Week 3 & 4 · Superstore Sales Dataset (Kaggle) · **Parth Garg**
+
+> ### 🔗 Live Links
+> | | |
+> |---|---|
+> | 🚀 **Live Dashboard** (Streamlit Cloud) | https://salesforecastingparth-o22snmf93nrbttqusmmzug.streamlit.app/ |
+> | 📓 **Notebook on Google Colab** | https://colab.research.google.com/drive/1LaKcoyi_djqY7V_CGPMaqcotW28UFlHY?usp=sharing |
+
+An intelligent sales-forecasting system that predicts future product demand (SARIMA vs Prophet
+vs XGBoost, compared on a blind hold-out), detects unusual sales weeks (Isolation Forest +
+rolling Z-score), segments products by demand behaviour (K-Means), and serves everything through
+an interactive Streamlit dashboard.
+
+## Results at a glance
+
+| Question | Answer |
+|---|---|
+| Best forecasting model | **SARIMA(1,0,2)×(0,1,1,12)** — 14.0% MAPE on the untouched Oct–Dec 2018 hold-out (XGBoost 16.8%, Prophet 19.9%) |
+| Top revenue category | Technology ($827K, 36.6% of revenue) |
+| Most consistent growth region | East (positive every year, lowest growth volatility) |
+| Repeatable seasonal peaks | September, November, December — in all 4 years |
+| Anomalies both detectors agree on | 7 weeks (festive spikes, fiscal-year-end pushes, post-holiday drops) |
+| Product demand clusters | 4 (elbow method), from "High Volume · Stable" to "Low Volume · Volatile" |
+
+## Folder structure
+
+```
+SalesForecasting_Parth/
+├── analysis.ipynb        # All 8 tasks, executed end-to-end with outputs & narrative
+├── app.py                # Streamlit dashboard (4 pages) — reads artifacts/, trains nothing
+├── train.csv             # Superstore dataset (Kaggle: rohitsahoo/sales-forecasting)
+├── requirements.txt      # All dependencies
+├── summary.docx          # 2-page executive business report (Task 8)
+├── README.md             # This file
+├── charts/               # Every chart saved as PNG (17 files)
+├── artifacts/            # Model outputs consumed by the dashboard & report
+├── data/vgsales.csv      # Supplementary dataset (Kaggle: gregorut/videogamesales)
+├── scripts/make_report.py  # Regenerates summary.docx from artifacts (numbers can't drift)
+└── .streamlit/config.toml  # Dashboard theme
+```
+
+## Setup & run locally
+
+Requires Python 3.10+ (developed and tested on 3.14).
+
+```bash
+pip install -r requirements.txt
+
+# 1. Reproduce the full analysis (regenerates charts/ and artifacts/, ~4 min)
+jupyter nbconvert --to notebook --execute --inplace analysis.ipynb
+
+# 2. Launch the dashboard
+streamlit run app.py          # opens http://localhost:8501
+
+# 3. Regenerate the executive report (optional)
+python scripts/make_report.py
+```
+
+The dashboard needs only `artifacts/` (committed), so step 1 is optional unless you change the
+analysis.
+
+## Deploy to Streamlit Community Cloud (free)
+
+1. Push this folder to a public GitHub repository.
+2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app** → select the repo.
+3. Set **Main file path** to `app.py` → Deploy. `requirements.txt` is picked up automatically.
+
+## Architecture & data flow
+
+```
+train.csv ──► analysis.ipynb ──► charts/*.png          (report figures)
+   │                └──────────► artifacts/*.csv|json  (forecasts, metrics, anomalies, clusters)
+   │                                   │
+data/vgsales.csv (merge practice)      ├──► app.py (Streamlit, reads only artifacts)
+                                       └──► scripts/make_report.py ──► summary.docx
+```
+
+Design decision: the dashboard **never trains a model at request time** — the notebook is the
+single source of truth and writes versioned artifacts. That keeps page loads under a second,
+makes the free-tier deployment trivial, and guarantees the report, dashboard and notebook can
+never show different numbers.
+
+## Methodology notes
+
+- **Chronological hold-out** (last 3 months) for every model — never a random split.
+- SARIMA orders chosen by ADF test (d=0), decomposition (D=1, m=12) and an AIC grid search.
+- Prophet is fitted on the calendar-complete **daily** series so it can learn weekly seasonality;
+  predictions are aggregated to months for a fair comparison.
+- XGBoost uses lag/rolling/calendar features and **recursive** multi-step forecasting (no
+  future leakage).
+- Anomaly triage ranks weeks flagged by **both** detectors first.
+
+## Known limitations
+
+1. 48 monthly observations → wide confidence intervals, especially per segment.
+2. Data ends Dec 2018; structural breaks (new channels, price wars, pandemics) require retraining.
+3. Revenue-only data — unit demand and price effects cannot be separated.
+4. Anomaly explanations are data-driven hypotheses, not confirmed root causes.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Analysis artifacts are missing` in the app | Run the notebook first (step 1 above) |
+| Prophet install fails | Upgrade pip (`python -m pip install -U pip`); Prophet ≥1.1.5 ships wheels for Windows/macOS/Linux |
+| Charts blank in a fresh clone | `charts/` is regenerated by the notebook, not required by the app |
+| Wrong dates when re-loading `train.csv` | Dates are `dd/mm/yyyy`; keep `dayfirst=True` |

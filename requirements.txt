@@ -1,0 +1,25 @@
+# Core data stack
+pandas>=2.2
+numpy>=1.26
+
+# Modelling
+statsmodels>=0.14
+prophet>=1.1.5
+xgboost>=2.0
+scikit-learn>=1.4
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+
+# Dashboard
+streamlit>=1.35
+
+# Notebook execution (not needed by the deployed app, kept for reproducibility)
+jupyter
+nbclient>=0.9
+nbformat>=5.9
+
+# Executive report generation (scripts/make_report.py)
+python-docx>=1.1

@@ -1,0 +1,50 @@
+{
+  "Overall": {
+    "MAE": 14558.21,
+    "RMSE": 18869.81,
+    "MAPE %": 13.96,
+    "model": "SARIMA"
+  },
+  "Category: Furniture": {
+    "MAE": 6635.04,
+    "RMSE": 8986.02,
+    "MAPE %": 27.24,
+    "model": "SARIMA"
+  },
+  "Category: Office Supplies": {
+    "MAE": 3722.68,
+    "RMSE": 4280.44,
+    "MAPE %": 13.53,
+    "model": "SARIMA"
+  },
+  "Category: Technology": {
+    "MAE": 15692.23,
+    "RMSE": 16203.81,
+    "MAPE %": 46.12,
+    "model": "SARIMA"
+  },
+  "Region: South": {
+    "MAE": 12601.88,
+    "RMSE": 13244.78,
+    "MAPE %": 69.45,
+    "model": "SARIMA"
+  },
+  "Region: West": {
+    "MAE": 4206.77,
+    "RMSE": 5471.1,
+    "MAPE %": 15.13,
+    "model": "SARIMA"
+  },
+  "Region: Central": {
+    "MAE": 3301.66,
+    "RMSE": 3899.01,
+    "MAPE %": 24.84,
+    "model": "SARIMA"
+  },
+  "Region: East": {
+    "MAE": 12752.3,
+    "RMSE": 14532.0,
+    "MAPE %": 35.91,
+    "model": "SARIMA"
+  }
+}

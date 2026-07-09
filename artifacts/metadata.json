@@ -1,0 +1,49 @@
+{
+  "generated_on": "2026-07-06 14:46",
+  "data_range": [
+    "2015-01-03",
+    "2018-12-30"
+  ],
+  "rows": 9800,
+  "total_revenue": 2261536.7827,
+  "best_model": "SARIMA",
+  "best_model_metrics": {
+    "MAE": 14558.21,
+    "RMSE": 18869.81,
+    "MAPE %": 13.96
+  },
+  "sarima_order": [
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      12
+    ]
+  ],
+  "future_months": [
+    "2019-01",
+    "2019-02",
+    "2019-03"
+  ],
+  "top_category": "Technology",
+  "most_consistent_region": "East",
+  "avg_shipping_days": 3.96,
+  "consistent_spike_months": [
+    "Sep",
+    "Nov",
+    "Dec"
+  ],
+  "n_anomalies_both_methods": 7,
+  "n_clusters": 4,
+  "cluster_names": {
+    "0": "High Volume \u00b7 Stable Demand \u00b7 Steady",
+    "1": "High Volume \u00b7 Growing Demand \u00b7 High Volatility",
+    "2": "Low Volume \u00b7 Stable Demand \u00b7 High Volatility",
+    "3": "Low Volume \u00b7 Growing Demand \u00b7 High Volatility"
+  }
+}
